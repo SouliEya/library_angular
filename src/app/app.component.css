@@ -1,0 +1,10 @@
+/* Styles spécifiques au composant racine */
+.navbar-brand {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.nav-link.active {
+  font-weight: bold;
+  text-decoration: underline;
+}

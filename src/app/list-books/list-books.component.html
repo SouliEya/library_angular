@@ -1,0 +1,79 @@
+<!-- En-tête avec titre et barre de recherche -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2><i class="bi bi-journal-bookmark"></i> Liste des Livres</h2>
+  <a routerLink="/books/add" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> Ajouter un livre
+  </a>
+</div>
+
+<!-- Barre de recherche avec two-way binding [(ngModel)] -->
+<div class="mb-4">
+  <div class="input-group">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input type="text" class="form-control" placeholder="Rechercher par titre, auteur ou catégorie..."
+      [(ngModel)]="searchTerm">
+  </div>
+</div>
+
+<!-- Message si aucun livre trouvé -->
+<!-- Utilisation de la nouvelle syntaxe @if (Angular 17+) comme dans directive-pipe-main -->
+@if(filteredBooks.length === 0) {
+<div class="alert alert-info text-center">
+  <i class="bi bi-info-circle"></i> Aucun livre trouvé.
+</div>
+}
+
+<!-- Liste des livres sous forme de cartes Bootstrap -->
+<div class="row">
+  <!-- Utilisation de la nouvelle syntaxe @for (Angular 17+) -->
+  @for(book of filteredBooks; track book.id) {
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card book-card h-100" appHover>
+      <div class="card-body">
+        <!-- Titre du livre avec pipe titlecase -->
+        <h5 class="card-title">{{ book.title | titlecase }}</h5>
+
+        <!-- Badge de catégorie avec pipe personnalisé -->
+        <span [ngClass]="book.category | categoryBadge">{{ book.category }}</span>
+
+        <!-- Auteur -->
+        <p class="card-text mt-2 text-muted">
+          <i class="bi bi-person"></i> {{ book.author }}
+        </p>
+
+        <!-- Description tronquée avec pipe personnalisé truncate -->
+        <p class="card-text">{{ book.description | truncate:80 }}</p>
+
+        <!-- Prix avec pipe currency -->
+        <p class="card-text fw-bold">
+          <i class="bi bi-tag"></i> {{ book.price | currency:'EUR':'symbol':'1.2-2' }}
+        </p>
+
+        <!-- Disponibilité avec ngClass conditionnel -->
+        <p [ngClass]="{'available': book.available, 'unavailable': !book.available}">
+          <i class="bi" [ngClass]="{'bi-check-circle': book.available, 'bi-x-circle': !book.available}"></i>
+          {{ book.available ? 'Disponible' : 'Indisponible' }}
+        </p>
+
+        <!-- Date de publication avec pipe date -->
+        <p class="text-muted small">
+          <i class="bi bi-calendar"></i> {{ book.publishDate | date:'dd/MM/yyyy' }}
+        </p>
+      </div>
+
+      <!-- Actions : Détails, Modifier, Supprimer -->
+      <div class="card-footer d-flex justify-content-between">
+        <a [routerLink]="['/books/details', book.id]" class="btn btn-sm btn-outline-primary">
+          <i class="bi bi-eye"></i> Détails
+        </a>
+        <a [routerLink]="['/books/update', book.id]" class="btn btn-sm btn-outline-warning">
+          <i class="bi bi-pencil"></i> Modifier
+        </a>
+        <button (click)="onDelete(book.id)" class="btn btn-sm btn-outline-danger">
+          <i class="bi bi-trash"></i> Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+</div>

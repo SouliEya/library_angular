@@ -1,0 +1,50 @@
+/* Styles globaux de l'application */
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Espacement sous la navbar */
+.main-content {
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+
+/* Style pour les cartes de livres */
+.book-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Badge de catégorie */
+.badge-fiction {
+  background-color: #6f42c1;
+}
+
+.badge-informatique {
+  background-color: #0d6efd;
+}
+
+.badge-classique {
+  background-color: #198754;
+}
+
+.badge-default {
+  background-color: #6c757d;
+}
+
+/* Style pour la disponibilité */
+.available {
+  color: #198754;
+  font-weight: bold;
+}
+
+.unavailable {
+  color: #dc3545;
+  font-weight: bold;
+}

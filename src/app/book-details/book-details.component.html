@@ -1,0 +1,62 @@
+<!-- Affichage conditionnel avec @if (Angular 17+) -->
+@if(book) {
+<div class="card shadow">
+  <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+    <h3 class="mb-0"><i class="bi bi-book"></i> {{ book.title | titlecase }}</h3>
+    <span [ngClass]="book.category | categoryBadge" class="fs-6">{{ book.category }}</span>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-8">
+        <!-- Auteur -->
+        <p class="fs-5">
+          <i class="bi bi-person-fill text-primary"></i>
+          <strong>Auteur :</strong> {{ book.author }}
+        </p>
+
+        <!-- Description complète -->
+        <p class="fs-6">
+          <i class="bi bi-text-paragraph text-primary"></i>
+          <strong>Description :</strong><br>
+          {{ book.description }}
+        </p>
+
+        <!-- Date de publication avec pipe date -->
+        <p>
+          <i class="bi bi-calendar-event text-primary"></i>
+          <strong>Date de publication :</strong> {{ book.publishDate | date:'dd MMMM yyyy' }}
+        </p>
+      </div>
+      <div class="col-md-4">
+        <!-- Prix avec pipe currency -->
+        <div class="card bg-light mb-3">
+          <div class="card-body text-center">
+            <h4 class="text-primary">{{ book.price | currency:'EUR':'symbol':'1.2-2' }}</h4>
+            <p [ngClass]="{'available': book.available, 'unavailable': !book.available}" class="mb-0">
+              <i class="bi" [ngClass]="{'bi-check-circle-fill': book.available, 'bi-x-circle-fill': !book.available}"></i>
+              {{ book.available ? 'Disponible' : 'Indisponible' }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Actions -->
+  <div class="card-footer d-flex gap-2">
+    <button (click)="goBack()" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Retour
+    </button>
+    <button (click)="onEdit()" class="btn btn-warning">
+      <i class="bi bi-pencil"></i> Modifier
+    </button>
+  </div>
+</div>
+} @else {
+<!-- Loader pendant le chargement -->
+<div class="text-center mt-5">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+  <p class="mt-2">Chargement du livre...</p>
+</div>
+}

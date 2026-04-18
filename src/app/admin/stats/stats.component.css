@@ -1,0 +1,9 @@
+/* Styles des cartes de statistiques */
+.card {
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+}

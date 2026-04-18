@@ -1,0 +1,9 @@
+/* Styles spécifiques au composant liste des livres */
+.card-title {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.card-footer {
+  background-color: #f8f9fa;
+}

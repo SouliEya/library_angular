@@ -1,0 +1,54 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "Le Petit Prince",
+      "author": "Antoine de Saint-Exupéry",
+      "description": "Un pilote d'avion, en panne dans le désert du Sahara, rencontre un petit garçon venu d'une autre planète. Ce conte philosophique aborde des thèmes universels comme l'amitié et l'amour.",
+      "category": "Fiction",
+      "price": 12.99,
+      "available": true,
+      "publishDate": "1943-04-06"
+    },
+    {
+      "id": 2,
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "description": "Un guide essentiel pour écrire du code propre, lisible et maintenable. Chaque chapitre présente des principes, des pratiques et des études de cas concrets.",
+      "category": "Informatique",
+      "price": 35.50,
+      "available": true,
+      "publishDate": "2008-08-01"
+    },
+    {
+      "id": 3,
+      "title": "L'Étranger",
+      "author": "Albert Camus",
+      "description": "Le récit de Meursault, un homme indifférent au monde qui l'entoure, confronté à l'absurdité de l'existence après avoir commis un meurtre.",
+      "category": "Fiction",
+      "price": 8.90,
+      "available": false,
+      "publishDate": "1942-06-15"
+    },
+    {
+      "id": 4,
+      "title": "Angular - Le guide complet",
+      "author": "Yohan Lasorsa",
+      "description": "Guide complet pour maîtriser Angular, des composants aux services en passant par le routing, les formulaires réactifs et les tests unitaires.",
+      "category": "Informatique",
+      "price": 42.00,
+      "available": true,
+      "publishDate": "2023-03-15"
+    },
+    {
+      "id": 5,
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "description": "L'épopée de Jean Valjean, ancien forçat en quête de rédemption dans la France du XIXe siècle. Un roman fleuve mêlant drame social et aventure.",
+      "category": "Classique",
+      "price": 15.00,
+      "available": true,
+      "publishDate": "1862-04-03"
+    }
+  ]
+}

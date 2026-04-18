@@ -1,0 +1,24 @@
+<!-- Layout du module Admin -->
+<div class="row">
+  <!-- Sidebar de navigation admin -->
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header bg-dark text-white">
+        <h5 class="mb-0"><i class="bi bi-gear"></i> Administration</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <a routerLink="stats" routerLinkActive="active" class="list-group-item list-group-item-action">
+          <i class="bi bi-bar-chart"></i> Statistiques
+        </a>
+        <a routerLink="/books" class="list-group-item list-group-item-action">
+          <i class="bi bi-arrow-left"></i> Retour aux livres
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenu principal du module admin -->
+  <div class="col-md-9">
+    <router-outlet></router-outlet>
+  </div>
+</div>

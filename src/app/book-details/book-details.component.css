@@ -1,0 +1,5 @@
+/* Styles spécifiques au composant détails du livre */
+.card {
+  max-width: 800px;
+  margin: 0 auto;
+}

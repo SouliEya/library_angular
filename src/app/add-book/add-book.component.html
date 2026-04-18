@@ -1,0 +1,92 @@
+<!-- Formulaire d'ajout de livre - Reactive Forms avec validation Bootstrap -->
+<div class="card shadow mx-auto" style="max-width: 700px;">
+  <div class="card-header bg-primary text-white">
+    <h3 class="mb-0"><i class="bi bi-plus-circle"></i> Ajouter un Livre</h3>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+
+      <!-- Titre -->
+      <div class="mb-3">
+        <label for="title" class="form-label">Titre</label>
+        <input id="title" type="text" formControlName="title" class="form-control"
+          [class.is-invalid]="isInvalidAndTouched('title')" placeholder="Titre du livre">
+        <small class="text-danger" *ngIf="isInvalidAndTouched('title')">
+          <ng-container *ngIf="bookForm.controls.title.hasError('required')">
+            Le titre est obligatoire.
+          </ng-container>
+          <ng-container *ngIf="bookForm.controls.title.hasError('minlength')">
+            Le titre doit contenir au moins 3 caractères.
+          </ng-container>
+        </small>
+      </div>
+
+      <!-- Auteur -->
+      <div class="mb-3">
+        <label for="author" class="form-label">Auteur</label>
+        <input id="author" type="text" formControlName="author" class="form-control"
+          [class.is-invalid]="isInvalidAndTouched('author')" placeholder="Nom de l'auteur">
+        <small class="text-danger" *ngIf="isInvalidAndTouched('author')">
+          L'auteur est obligatoire.
+        </small>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea id="description" formControlName="description" class="form-control" rows="3"
+          placeholder="Description du livre"></textarea>
+      </div>
+
+      <!-- Catégorie -->
+      <div class="mb-3">
+        <label for="category" class="form-label">Catégorie</label>
+        <select id="category" formControlName="category" class="form-select"
+          [class.is-invalid]="isInvalidAndTouched('category')">
+          <option value="Fiction">Fiction</option>
+          <option value="Informatique">Informatique</option>
+          <option value="Classique">Classique</option>
+          <option value="Science">Science</option>
+          <option value="Histoire">Histoire</option>
+        </select>
+      </div>
+
+      <!-- Prix -->
+      <div class="mb-3">
+        <label for="price" class="form-label">Prix (EUR)</label>
+        <input id="price" type="number" formControlName="price" class="form-control"
+          [class.is-invalid]="isInvalidAndTouched('price')" step="0.01">
+        <small class="text-danger" *ngIf="isInvalidAndTouched('price')">
+          <ng-container *ngIf="bookForm.controls.price.hasError('required')">
+            Le prix est obligatoire.
+          </ng-container>
+          <ng-container *ngIf="bookForm.controls.price.hasError('min')">
+            Le prix doit être positif.
+          </ng-container>
+        </small>
+      </div>
+
+      <!-- Disponibilité -->
+      <div class="mb-3 form-check">
+        <input type="checkbox" formControlName="available" class="form-check-input" id="available">
+        <label class="form-check-label" for="available">Disponible</label>
+      </div>
+
+      <!-- Date de publication -->
+      <div class="mb-3">
+        <label for="publishDate" class="form-label">Date de publication</label>
+        <input id="publishDate" type="date" formControlName="publishDate" class="form-control">
+      </div>
+
+      <!-- Boutons -->
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-circle"></i> Enregistrer
+        </button>
+        <a routerLink="/books" class="btn btn-secondary">
+          <i class="bi bi-arrow-left"></i> Annuler
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
